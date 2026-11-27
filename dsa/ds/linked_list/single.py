@@ -25,8 +25,24 @@ class SinglyLinkedListNode:
 
     # value and position
 
-    def insert():
-        pass
+    def insert(self, value, index):
+        head = self
+        iter_idx = 0
+        curr = self
+        node = SinglyLinkedListNode(value)
+        if index == 0:
+            node.next = self if self.value else None
+            return node
+        while curr.next:
+            iter_idx += 1
+            if iter_idx == index:
+                node.next = curr.next
+                curr.next = node
+                return head
+            curr = curr.next
+        if index == iter_idx + 1:
+            curr.next = node
+        return head
 
     # deletion
     # take position

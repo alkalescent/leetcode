@@ -45,6 +45,16 @@ class TestSinglyLinkedList:
         assert node.next.value == "new_last"
         assert not node.next.next
 
+    def test_insert(self):
+        node = SinglyLinkedListNode().insert(1, 0)
+        assert node.traverse() == [1]
+
+        node = SinglyLinkedListNode(1).insert(2, 0)
+        assert node.traverse() == [2, 1]
+
+        node = SinglyLinkedListNode(1).insert(2, 1)
+        assert node.traverse() == [1, 2]
+
     def test_pop(self):
         node = SinglyLinkedListNode()
         assert not node.pop(0)
